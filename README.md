@@ -9,6 +9,8 @@
 
 CertGuard 是一款专为零基础用户设计的 SSL 证书管理工具，帮助您轻松管理网站的 SSL 证书，再也不用担心证书过期问题。
 
+![CertGuard Dashboard](./docs/images/dashboard.png)
+
 ## ✨ 特性
 
 - 🔍 **自动检测** - 定时检测所有域名的 SSL 证书状态
@@ -75,33 +77,12 @@ npm run dev
 docker-compose up -d
 ```
 
-## 📖 功能列表
+## 📖 使用文档
 
-### 域名管理
-- 添加/编辑/删除域名
-- 批量导入（CSV）
-- 批量导出（JSON/CSV/Excel）
-- 手动/自动检测
-
-### 证书检测
-- 证书链信息
-- 证书指纹（SHA-1/SHA-256）
-- SAN 主题备用名称
-- 密钥算法和长度
-- TLS 版本检测
-- SSL Labs 评级
-
-### 告警通知
-- 邮件通知
-- 钉钉 Webhook
-- 企业微信 Webhook
-- 提前 30/14/7/1 天告警
-
-### 用户权限
-- 用户注册/登录
-- 角色管理（管理员/普通用户）
-- JWT 认证
-- 邮箱验证
+- [功能介绍](./docs/features.md)
+- [API 文档](./docs/api.md)
+- [部署指南](./docs/deployment.md)
+- [常见问题](./docs/faq.md)
 
 ## 🏗️ 技术栈
 
@@ -116,30 +97,21 @@ docker-compose up -d
 ### 前端
 
 - **框架**: React 18 + TypeScript
-- **UI**: Tailwind CSS
+- **UI**: Tailwind CSS + shadcn/ui
 - **状态管理**: Zustand
 - **图表**: Recharts
 - **构建工具**: Vite
 
-## 📁 项目结构
+## 🧪 测试
 
-```
-certguard/
-├── backend/               # Python FastAPI 后端
-│   ├── main.py           # 应用入口
-│   ├── models.py         # 数据模型
-│   ├── cert_detector.py  # 证书检测
-│   ├── scheduler.py      # 定时任务
-│   ├── routers/          # API 路由
-│   └── services/         # 服务层
-├── frontend/            # React 前端
-│   ├── src/
-│   │   ├── components/  # 组件
-│   │   ├── pages/      # 页面
-│   │   └── store/      # 状态管理
-│   └── package.json
-├── docker-compose.yml   # Docker 部署
-└── README.md           # 项目说明
+```bash
+# 后端测试
+cd backend
+pytest tests/
+
+# 前端测试
+cd frontend
+npm test
 ```
 
 ## 🤝 贡献
@@ -155,6 +127,12 @@ certguard/
 ## 📝 许可证
 
 本项目基于 MIT 许可证开源 - 查看 [LICENSE](./LICENSE) 了解详情。
+
+## 🙏 致谢
+
+- [Let's Encrypt](https://letsencrypt.org/) - 免费 SSL 证书
+- [FastAPI](https://fastapi.tiangolo.com/) - 优秀的 Python Web 框架
+- [React](https://reactjs.org/) - 声明式 UI 库
 
 ---
 
